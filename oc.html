@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peringatan Keamanan / Security Alert</title>
+    <style>
+        :root {
+            --bg-color: #0d0f12;
+            --card-bg: rgba(22, 27, 34, 0.75);
+            --border-color: rgba(248, 81, 73, 0.3);
+            --accent-red: #ff4d4d;
+            --accent-orange: #ff9900;
+            --text-main: #f0f6fc;
+            --text-muted: #8b949e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 50% 10%, rgba(255, 77, 77, 0.15), transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(255, 153, 0, 0.08), transparent 40%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .alert-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 32px 24px;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 77, 77, 0.1);
+            text-align: center;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* SVG Warning Pulse Animation */
+        .icon-container {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 77, 77, 0.15);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.4); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 15px rgba(255, 77, 77, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 77, 77, 0); }
+        }
+
+        .icon-svg {
+            width: 48px;
+            height: 48px;
+            fill: var(--accent-red);
+            z-index: 2;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 77, 77, 0.15);
+            color: var(--accent-red);
+            border: 1px solid rgba(255, 77, 77, 0.4);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 100px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-main);
+            line-height: 1.3;
+        }
+
+        p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .info-box {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 24px;
+            text-align: left;
+            border-left: 3px solid var(--accent-orange);
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-label {
+            color: var(--text-muted);
+        }
+
+        .info-value {
+            color: var(--text-main);
+            font-weight: 600;
+            font-family: monospace;
+        }
+
+        .btn-action {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, #ff4d4d, #cc0000);
+            color: #ffffff;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(255, 77, 77, 0.3);
+        }
+
+        .btn-action:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="alert-card">
+        <!-- Logo Peringatan -->
+        <div class="icon-container">
+            <div class="icon-bg"></div>
+            <svg class="icon-svg" viewBox="0 0 24 24">
+                <path d="M12 2L1 21h22L12 2zm0 3.99L19.53 19H4.47L12 5.99zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z"/>
+            </svg>
+        </div>
+
+        <div class="badge" id="badgeText">SECURITY ALERT</div>
+        <h1 id="titleText">Indikasi Transaksi Mencurigakan</h1>
+        <p id="descText">Sistem mendeteksi aktivitas yang berpotensi melanggar regulasi terkait transaksi kripto ilegal dan/atau indikasi pencucian uang (TTPU). Akses telah dibatasi sementara.</p>
+
+        <!-- Informasi Tambahan -->
+        <div class="info-box">
+            <div class="info-item">
+                <span class="info-label" id="statusLabel">Status:</span>
+                <span class="info-value" style="color: var(--accent-red);" id="statusVal">PENDING REVIEW</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label" id="refLabel">ID Ref:</span>
+                <span class="info-value">#AML-8840192</span>
+            </div>
+        </div>
+
+        <a href="#" class="btn-action" id="btnText">Hubungi Dukungan / Contact Support</a>
+    </div>
+
+    <!-- Deteksi Bahasa Otomatis -->
+    <script>
+        const translations = {
+            id: {
+                badge: "PERINGATAN KEAMANAN",
+                title: "Indikasi Transaksi Kripto Ilegal & AML",
+                desc: "Sistem mendeteksi aktivitas yang berpotensi melanggar regulasi terkait transaksi aset kripto ilegal dan indikasi tindak pidana pencucian uang (TPPU). Akun dan transaksi Anda dibekukan sementara untuk investigasi.",
+                statusLabel: "Status Akun:",
+                statusVal: "DIBEKUKAN",
+                refLabel: "Kode Referensi:",
+                btn: "Verifikasi Dompet"
+            },
+            en: {
+                badge: "SECURITY ALERT",
+                title: "Illegal Crypto & AML Flagged",
+                desc: "Our system has detected activity potentially violating regulations regarding illegal cryptocurrency transactions and Anti-Money Laundering (AML) policies. Access is temporarily suspended for review.",
+                statusLabel: "Account Status:",
+                statusVal: "SUSPENDED",
+                refLabel: "Reference ID:",
+                btn: "Verification Wallet"
+            }
+        };
+
+        // Deteksi bahasa browser pengguna
+        const userLang = navigator.language || navigator.userLanguage;
+        const lang = userLang.startsWith('id') ? 'id' : 'en';
+
+        // Terapkan teks sesuai bahasa
+        document.getElementById('badgeText').innerText = translations[lang].badge;
+        document.getElementById('titleText').innerText = translations[lang].title;
+        document.getElementById('descText').innerText = translations[lang].desc;
+        document.getElementById('statusLabel').innerText = translations[lang].statusLabel;
+        document.getElementById('statusVal').innerText = translations[lang].statusVal;
+        document.getElementById('refLabel').innerText = translations[lang].refLabel;
+        document.getElementById('btnText').innerText = translations[lang].btn;
+    </script>
+</body>
+</html>
